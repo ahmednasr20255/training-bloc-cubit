@@ -1,39 +1,51 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'task_model.dart';
 
-class TaskCubit extends Cubit<List<TaskModel>> {
-  TaskCubit() : super([]);
+// TaskState wraps the list of tasks and makes state transitions easier to extend later.
+// This is preferred over a raw List<TaskModel> because it keeps the Cubit state
+// explicit, immutable, and ready for additional fields without breaking callers.
+class TaskState extends Equatable {
+  final List<TaskModel> tasks;
+
+  const TaskState({this.tasks = const []});
+
+  TaskState copyWith({List<TaskModel>? tasks}) {
+    return TaskState(tasks: tasks ?? this.tasks);
+  }
+
+  @override
+  List<Object?> get props => [tasks];
+}
+
+class TaskCubit extends Cubit<TaskState> {
+  TaskCubit() : super(const TaskState(tasks: []));
 
   // Add a new task. We never mutate the existing state list directly.
-  // Instead we create a new list (using the spread operator) and emit it.
+  // Instead we create a new list (using the spread operator) and emit a new state.
   void addTask(String title) {
     final task = TaskModel(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       title: title,
     );
 
-    // Create a new list from the old state plus the new task.
-    final newList = [...state, task];
-
-    // emit notifies listeners (UI) about the updated state.
-    emit(newList);
+    final newTasks = [...state.tasks, task];
+    emit(state.copyWith(tasks: newTasks));
   }
 
-  // Delete by id. We build a new list filtered without the deleted task.
+  // Delete by id. We build a new task list filtered without the deleted task.
   void deleteTask(String id) {
-    final newList = state.where((t) => t.id != id).toList();
-    emit(newList);
+    final newTasks = state.tasks.where((t) => t.id != id).toList();
+    emit(state.copyWith(tasks: newTasks));
   }
 
-  // Toggle completion. We use copyWith to create a modified TaskModel
-  // rather than mutating its fields.
+  // Toggle completion. We use copyWith to create a new TaskModel instead of mutating it.
   void toggleTask(String id) {
-    final newList = state.map((t) {
+    final newTasks = state.tasks.map((t) {
       if (t.id != id) return t;
-      // copyWith creates a new TaskModel with the changed isCompleted value.
       return t.copyWith(isCompleted: !t.isCompleted);
     }).toList();
 
-    emit(newList);
+    emit(state.copyWith(tasks: newTasks));
   }
 }

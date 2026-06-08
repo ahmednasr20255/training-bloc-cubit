@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'task_cubit.dart';
-import 'task_model.dart';
 
 class TodoPage extends StatefulWidget {
   const TodoPage({super.key});
@@ -51,10 +50,11 @@ class _TodoPageState extends State<TodoPage> {
               ],
             ),
             const SizedBox(height: 12),
-            // BlocBuilder rebuilds when the cubit emits a new List<TaskModel> state.
+            // BlocBuilder rebuilds when the cubit emits a new TaskState.
             Expanded(
-              child: BlocBuilder<TaskCubit, List<TaskModel>>(
-                builder: (context, tasks) {
+              child: BlocBuilder<TaskCubit, TaskState>(
+                builder: (context, state) {
+                  final tasks = state.tasks;
                   if (tasks.isEmpty) {
                     return const Center(child: Text('No tasks'));
                   }
