@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'todo/task_cubit.dart';
-import 'todo/todo_page.dart';
+import 'products/cubit/product_cubit.dart';
+import 'products/repositories/product_repository.dart';
+import 'products/pages/products_page.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,8 +20,12 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      // Provide the TaskCubit above the TodoPage so the UI can access it.
-      home: BlocProvider(create: (_) => TaskCubit(), child: const TodoPage()),
+      // Provide ProductCubit above ProductsPage so the UI can access it.
+      // ProductsPage automatically calls fetchProducts() when the Cubit is created.
+      home: BlocProvider(
+        create: (_) => ProductCubit(ProductRepository())..fetchProducts(),
+        child: const ProductsPage(),
+      ),
     );
   }
 }
