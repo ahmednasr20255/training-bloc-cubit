@@ -11,6 +11,20 @@ class TaskModel extends Equatable {
     this.isCompleted = false,
   });
 
+  // Restore a TaskModel from stored JSON.
+  factory TaskModel.fromJson(Map<String, dynamic> json) {
+    return TaskModel(
+      id: json['id'] as String,
+      title: json['title'] as String,
+      isCompleted: json['isCompleted'] as bool? ?? false,
+    );
+  }
+
+  // Convert TaskModel to JSON so HydratedStorage can persist it.
+  Map<String, dynamic> toJson() {
+    return {'id': id, 'title': title, 'isCompleted': isCompleted};
+  }
+
   // copyWith allows creating a modified copy without mutating the original.
   TaskModel copyWith({String? id, String? title, bool? isCompleted}) {
     return TaskModel(

@@ -32,9 +32,11 @@ dependencies:
     sdk: flutter
 
   # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
+  # Use with the CupertinoIcons class to style iOS widgets.
   cupertino_icons: ^1.0.8
   flutter_bloc: ^9.1.1
+  hydrated_bloc: ^11.0.0
+  path_provider: ^2.0.14
   equatable: ^2.0.5
   http: ^1.1.0
 

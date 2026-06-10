@@ -1,5 +1,5 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'task_model.dart';
 
 // TaskState wraps the list of tasks and makes state transitions easier to extend later.
@@ -10,6 +10,19 @@ class TaskState extends Equatable {
 
   const TaskState({this.tasks = const []});
 
+  factory TaskState.fromJson(Map<String, dynamic> json) {
+    return TaskState(
+      tasks: (json['tasks'] as List<dynamic>? ?? [])
+          .cast<Map<String, dynamic>>()
+          .map(TaskModel.fromJson)
+          .toList(),
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {'tasks': tasks.map((task) => task.toJson()).toList()};
+  }
+
   TaskState copyWith({List<TaskModel>? tasks}) {
     return TaskState(tasks: tasks ?? this.tasks);
   }
@@ -18,8 +31,20 @@ class TaskState extends Equatable {
   List<Object?> get props => [tasks];
 }
 
-class TaskCubit extends Cubit<TaskState> {
+class TaskCubit extends HydratedCubit<TaskState> {
   TaskCubit() : super(const TaskState(tasks: []));
+
+  // HydratedCubit is used so this Cubit can persist its state to disk.
+  // That means task state is restored automatically after the app is restarted.
+  @override
+  TaskState? fromJson(Map<String, dynamic> json) {
+    return TaskState.fromJson(json);
+  }
+
+  @override
+  Map<String, dynamic>? toJson(TaskState state) {
+    return state.toJson();
+  }
 
   // Add a new task. We never mutate the existing state list directly.
   // Instead we create a new list (using the spread operator) and emit a new state.

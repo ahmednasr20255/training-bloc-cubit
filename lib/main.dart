@@ -1,11 +1,22 @@
 import 'package:flutter/material.dart';
-
+import 'package:hydrated_bloc/hydrated_bloc.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'products/cubit/product_cubit.dart';
-import 'products/repositories/product_repository.dart';
-import 'products/pages/products_page.dart';
+import 'todo/task_cubit.dart';
+import 'todo/todo_page.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // HydratedStorage persists Cubit/Bloc state to local disk.
+  // This ensures any HydratedCubit state is restored automatically
+  // when the app restarts.
+  HydratedBloc.storage = await HydratedStorage.build(
+    storageDirectory: HydratedStorageDirectory(
+      (await getApplicationDocumentsDirectory()).path,
+    ),
+  );
+
   runApp(const MyApp());
 }
 
@@ -20,12 +31,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      // Provide ProductCubit above ProductsPage so the UI can access it.
-      // ProductsPage automatically calls fetchProducts() when the Cubit is created.
-      home: BlocProvider(
-        create: (_) => ProductCubit(ProductRepository())..fetchProducts(),
-        child: const ProductsPage(),
-      ),
+      home: BlocProvider(create: (_) => TaskCubit(), child: const TodoPage()),
     );
   }
 }
