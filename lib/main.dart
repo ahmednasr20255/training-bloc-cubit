@@ -3,8 +3,8 @@ import 'package:hydrated_bloc/hydrated_bloc.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'login/login_cubit.dart';
-import 'login/login_page.dart';
+import 'chapter14/counter_cubit.dart';
+import 'chapter14/multi_counter_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -32,7 +32,10 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: BlocProvider(create: (_) => LoginCubit(), child: const LoginPage()),
+      home: BlocProvider(
+        create: (_) => CounterCubit(),
+        child: const MultiCounterPage(),
+      ),
     );
   }
 }
