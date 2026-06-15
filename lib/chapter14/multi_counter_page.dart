@@ -61,18 +61,6 @@ class MultiCounterPage extends StatelessWidget {
     );
   }
 
-  /// Builds the Counter B section using BlocSelector.
-  ///
-  /// `BlocSelector&lt;CounterCubit, CounterState, int&gt;(
-  ///   selector: (state) =&gt; state.counterB,
-  ///   builder: (context, counterB) =&gt; ...
-  /// )`
-  ///
-  /// Explanation:
-  /// - selector: Extracts ONLY the counterB value from state
-  /// - builder: Called when counterB changes
-  /// - This widget rebuilds ONLY when state.counterB changes
-  /// - state.counterA changes are ignored
   Widget _buildCounterBSection() {
     return BlocSelector<CounterCubit, CounterState, int>(
       /// The selector function extracts the value we care about.

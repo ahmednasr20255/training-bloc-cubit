@@ -5,9 +5,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'chapter14/counter_cubit.dart';
 import 'chapter14/multi_counter_page.dart';
+import 'core/bloc_observer.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  Bloc.observer = AppBlocObserver();
 
   // HydratedStorage persists Cubit/Bloc state to local disk.
   // This ensures any HydratedCubit state is restored automatically
